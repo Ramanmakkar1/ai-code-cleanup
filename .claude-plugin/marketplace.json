@@ -1,0 +1,14 @@
+{
+  "name": "ai-code-cleanup",
+  "description": "Claude Code skill for cleaning up AI-written codebases before they go live.",
+  "owner": {
+    "name": "Ramanmakkar1"
+  },
+  "plugins": [
+    {
+      "name": "code-cleanup",
+      "source": "./",
+      "description": "Pre-deploy cleanup for codebases edited by multiple AI agents: duplicate and dead code, AI slop, bugs, malware and leaked secrets, conflicting AI rule files."
+    }
+  ]
+}

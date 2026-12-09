@@ -1,0 +1,9 @@
+{
+  "name": "code-cleanup",
+  "description": "Pre-deploy cleanup for codebases edited by multiple AI agents: duplicate and dead code, AI slop, bugs, malware and leaked secrets, conflicting AI rule files.",
+  "version": "1.0.0",
+  "author": { "name": "Ramanmakkar1" },
+  "repository": "https://github.com/Ramanmakkar1/ai-code-cleanup",
+  "license": "MIT",
+  "keywords": ["cleanup", "refactor", "code-review", "security", "ai-slop", "duplicate-code"]
+}
