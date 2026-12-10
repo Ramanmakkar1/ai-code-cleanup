@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Code Cleanup: Claude Code skill to clean up AI-generated code before deploy</title>
+<meta name="description" content="Free, open-source Claude Code skill that cleans up codebases written by several AI agents: removes duplicate and commented-out code, AI slop and debug leftovers, finds malware and leaked secrets, and merges conflicting CLAUDE.md, AGENTS.md and .cursorrules files, without changing behaviour.">
+<link rel="canonical" href="https://ramanmakkar1.github.io/ai-code-cleanup/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f172a">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Code Cleanup">
+<meta property="og:title" content="AI Code Cleanup: clean up AI-generated code before it goes live">
+<meta property="og:description" content="A Claude Code skill that removes duplicate code, dead code, AI slop and debug leftovers, catches malware and leaked keys, and merges conflicting AI rule files. Free and open source.">
+<meta property="og:url" content="https://ramanmakkar1.github.io/ai-code-cleanup/">
+<meta property="og:image" content="https://ramanmakkar1.github.io/ai-code-cleanup/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Code Cleanup: a Claude Code skill for cleaning up AI-written code">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Code Cleanup: clean up AI-generated code before it goes live">
+<meta name="twitter:description" content="Claude Code skill: removes duplicate and dead code, AI slop and debug leftovers, catches malware and leaked keys, merges conflicting AI rule files.">
+<meta name="twitter:image" content="https://ramanmakkar1.github.io/ai-code-cleanup/og.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "AI Code Cleanup",
+      "alternateName": "code-cleanup Claude Code skill",
+      "description": "Claude Code skill for cleaning up codebases edited by multiple AI agents before deployment: duplicate code, commented-out code, AI slop, debug leftovers, bugs, malware, leaked secrets and conflicting agent rule files.",
+      "url": "https://ramanmakkar1.github.io/ai-code-cleanup/",
+      "codeRepository": "https://github.com/Ramanmakkar1/ai-code-cleanup",
+      "programmingLanguage": ["Python", "Markdown"],
+      "runtimePlatform": "Claude Code",
+      "license": "https://opensource.org/licenses/MIT",
+      "keywords": "AI code cleanup, Claude Code skill, remove duplicate code, dead code removal, AI slop, secret scanning, malware scan, CLAUDE.md, AGENTS.md, cursorrules",
+      "author": { "@type": "Person", "name": "Ramanmakkar1", "url": "https://github.com/Ramanmakkar1" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does the AI Code Cleanup skill do?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It gives Claude Code a safe workflow to clean up a codebase before deploy: it removes duplicate code, commented-out code, debug leftovers and AI slop, checks for malware and leaked secrets, and consolidates conflicting AI rule files such as CLAUDE.md, AGENTS.md and .cursorrules, without changing how the app looks or behaves." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I install it?",
+          "acceptedAnswer": { "@type": "Answer", "text": "In Claude Code run /plugin marketplace add Ramanmakkar1/ai-code-cleanup and then /plugin install code-cleanup@ai-code-cleanup. Or copy the skills/code-cleanup folder into ~/.claude/skills/." }
+        },
+        {
+          "@type": "Question",
+          "name": "Will it change my site's design or behaviour?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Cleanup is behaviour-preserving: no reformatting, renames, dependency upgrades or redesigns. Changes are made in small batches on a separate branch, each verified against a baseline build and test run, and the skill never deploys." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it detect malware and leaked API keys?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The bundled scanner flags patterns such as eval of decoded data, download-and-run install scripts, PHP webshells, crypto miners, reverse shells, environment variables sent to webhooks, private keys and API keys. If it finds something malicious it stops editing and reports first, including which keys need to be rotated." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is open source under the MIT license." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root { --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --bg:#f8fafc; --card:#ffffff; --accent:#0d9488; --accent-ink:#ffffff; --code:#0b1220; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); }
+  a { color: var(--accent); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 64px 0 40px; }
+  .eyebrow { font-size: 14px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.15; margin: 10px 0 16px; letter-spacing: -0.02em; }
+  .lede { font-size: 20px; color: var(--muted); max-width: 720px; margin: 0 0 28px; }
+  .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 600; text-decoration: none; border: 1px solid var(--ink); color: var(--ink); }
+  .btn.primary { background: var(--ink); color: #fff; }
+  section { padding: 36px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 28px; margin: 0 0 18px; letter-spacing: -0.01em; }
+  h3 { font-size: 18px; margin: 0 0 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .card p { margin: 0; color: var(--muted); font-size: 16px; }
+  pre { background: var(--code); color: #e2e8f0; padding: 16px 18px; border-radius: 10px; overflow-x: auto; font-size: 15px; line-height: 1.5; }
+  code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  p code, li code { background: #e2e8f0; padding: 1px 5px; border-radius: 4px; font-size: .9em; }
+  ol.steps { padding-left: 22px; } ol.steps li { margin: 0 0 10px; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin: 0 0 10px; }
+  summary { font-weight: 600; cursor: pointer; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+  blockquote { margin: 0 0 10px; padding: 10px 16px; border-left: 3px solid var(--accent); background: var(--card); color: var(--muted); }
+  footer { padding: 32px 0 56px; color: var(--muted); font-size: 15px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="eyebrow">Free Claude Code skill · MIT license</div>
+  <h1>Clean up AI-generated code before it goes live</h1>
+  <p class="lede">When Claude, Codex, Cursor, Copilot and Gemini all edit the same project, each leaves its own mess. AI Code Cleanup gives Claude Code a safe, step-by-step workflow to remove it without changing how your app looks or behaves.</p>
+  <div class="ctas">
+    <a class="btn primary" href="https://github.com/Ramanmakkar1/ai-code-cleanup">View on GitHub</a>
+    <a class="btn" href="#install">Install in 2 commands</a>
+  </div>
+</header>
+
+<main>
+<section class="wrap" aria-labelledby="problem">
+  <h2 id="problem">The mess multiple AI agents leave behind</h2>
+  <div class="grid">
+    <div class="card"><h3>Duplicate code</h3><p><code>utils_v2.ts</code> next to <code>utils.ts</code>, the same helper written three times, copies that have quietly drifted apart.</p></div>
+    <div class="card"><h3>Dead code and AI slop</h3><p>Commented-out blocks, <code>// ... rest of code unchanged</code>, <code>TODO: implement</code> stubs, <code>your-api-key-here</code>, empty <code>catch {}</code>.</p></div>
+    <div class="card"><h3>Debug leftovers</h3><p><code>console.log</code>, <code>debugger</code>, <code>pdb</code>, <code>var_dump</code>, stray <code>.bak</code> files and one-off test scripts.</p></div>
+    <div class="card"><h3>Malware and leaked secrets</h3><p><code>eval(atob(...))</code>, <code>curl | sh</code> in <code>postinstall</code>, webshells, miners, env vars posted to webhooks, API keys in source.</p></div>
+    <div class="card"><h3>Conflicting AI rule files</h3><p><code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>.cursorrules</code>, <code>GEMINI.md</code> and Copilot instructions that contradict each other.</p></div>
+    <div class="card"><h3>Agent scratch docs</h3><p><code>FIX_PLAN.md</code>, <code>IMPLEMENTATION_SUMMARY.md</code>, <code>PROGRESS.md</code> left in the project root and shipped to production.</p></div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="how">
+  <h2 id="how">How it works</h2>
+  <ol class="steps">
+    <li><strong>Safety first.</strong> A <code>cleanup/&lt;date&gt;</code> branch, install scripts checked <em>before</em> anything is built, then a baseline build, test run and screenshots.</li>
+    <li><strong>Scan.</strong> A read-only scanner (<code>scan.py</code>, Python standard library, no dependencies) lists every candidate.</li>
+    <li><strong>Triage by risk.</strong> Security first, then merge conflicts, agent files, dead and duplicate code, slop, and bugs.</li>
+    <li><strong>Fix in small verified batches.</strong> Build and tests re-run after each batch, one commit per batch, so any change is easy to revert.</li>
+    <li><strong>Report.</strong> What changed, what needs your decision (such as keys to rotate), and before/after counts. It never deploys.</li>
+  </ol>
+</section>
+
+<section class="wrap" aria-labelledby="install">
+  <h2 id="install">Install</h2>
+  <p>As a Claude Code plugin:</p>
+<pre><code>/plugin marketplace add Ramanmakkar1/ai-code-cleanup
+/plugin install code-cleanup@ai-code-cleanup</code></pre>
+  <p>Or copy the skill folder into your personal skills directory:</p>
+<pre><code>git clone https://github.com/Ramanmakkar1/ai-code-cleanup
+cp -r ai-code-cleanup/skills/code-cleanup ~/.claude/skills/</code></pre>
+  <p>Then ask Claude in your project:</p>
+  <blockquote>clean up this repo before it goes live, several AIs have been working on it</blockquote>
+  <blockquote>check this site for malware and leaked keys before I deploy</blockquote>
+  <blockquote>audit only, don't change anything</blockquote>
+</section>
+
+<section class="wrap" aria-labelledby="faq">
+  <h2 id="faq">FAQ</h2>
+  <details><summary>Will it change my site's design or behaviour?</summary><p>No. No reformatting, renames, dependency upgrades or redesigns. Changes go on a separate branch in small batches, each checked against the baseline build and tests. The skill never deploys.</p></details>
+  <details><summary>Does it detect malware and leaked API keys?</summary><p>Yes. If it finds something malicious it stops editing and reports first, including which keys need rotating. Deleting a leaked key doesn't un-leak it.</p></details>
+  <details><summary>Which AI coding tools does it handle?</summary><p>Any codebase, whoever wrote it. It knows the rule files of Claude Code, Codex, Cursor, Windsurf, Cline, Roo, GitHub Copilot, Gemini, Kiro, Continue, Junie, Aider, Amazon Q and Trae, and merges them into one source of truth.</p></details>
+  <details><summary>Can I run the scanner on its own?</summary><p>Yes: <code>python skills/code-cleanup/scripts/scan.py /path/to/project</code>. It is read-only and prints a markdown report.</p></details>
+  <details><summary>Is it free?</summary><p>Yes, open source under the MIT license.</p></details>
+</section>
+</main>
+
+<footer class="wrap">
+  <a href="https://github.com/Ramanmakkar1/ai-code-cleanup">github.com/Ramanmakkar1/ai-code-cleanup</a> · MIT license
+</footer>
+</body>
+</html>

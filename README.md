@@ -1,5 +1,7 @@
 # AI Code Cleanup
 
+[![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-0d9488)](https://ramanmakkar1.github.io/ai-code-cleanup/) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Website](https://img.shields.io/badge/website-ai--code--cleanup-0f172a)](https://ramanmakkar1.github.io/ai-code-cleanup/)
+
 **A Claude Code skill that cleans up codebases written by several AI models before they go live: duplicate code, commented-out dead code, AI slop, bugs, malware and leaked secrets, and conflicting AI rule files.**
 
 When Claude, Codex, Cursor, Copilot, Gemini, Qwen and humans all edit the same project, each one leaves its own mess: `utils_v2.ts` next to `utils.ts`, the same helper written three times, `// ... rest of code unchanged` where code went missing, `console.log` everywhere, `FIX_PLAN.md` and `IMPLEMENTATION_SUMMARY.md` in the root, and a `CLAUDE.md`, `AGENTS.md` and `.cursorrules` that contradict each other. Then it all gets deployed to the live server.
@@ -13,6 +15,8 @@ This skill gives Claude a safe, repeatable workflow to clean that up **without c
 5. **Report**: what changed, what needs your decision (e.g. keys to rotate), before/after counts.
 
 It never deploys. You get a clean branch to review and ship.
+
+**Website:** https://ramanmakkar1.github.io/ai-code-cleanup/
 
 ## What it finds and fixes
 
